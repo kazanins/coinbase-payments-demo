@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coinbase Payments Protocol Demo
 
-## Getting Started
+This is a simple demo implementation of the **Coinbase Payments Protocol** showing four flows:
 
-First, run the development server:
+- Charge  
+- Charge + Refund  
+- Authorize + Capture  
+- Authorize + Reclaim  
 
+It uses the **Base Sepolia test network** and **EIP-3009** for token transfers.
+
+---
+
+## 🧩 Overview
+
+There are three wallets involved in the demo:
+
+- **Operator** — submits transactions and pays gas (requires ETH).  
+- **TokenStore** — escrow wallet that holds funds before they are captured.  
+- **Merchant** — wallet that receives captured funds.
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/kazanins/coinbase-payments-demo.git
+cd coinbase-payments-demo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+pnpm install
+# or
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Create environment file
+Create a `.env.local` file in the project root and fill it with your variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+OPERATOR_PK=0x...                # Operator private key (Base Sepolia account with ETH)
+RPC_URL=https://sepolia.base.org
+NEXT_PUBLIC_CHAIN_ID=84532
+```
 
-## Learn More
+Optional (depending on your setup):
+```bash
+NEXT_PUBLIC_USDC_ADDRESS=0x036CbD53842c5426634e7929541eC2318f3dCF7e
+NEXT_PUBLIC_ESCROW_ADDRESS=0xBdEA0D1bcC5966192B070Fdf62aB4EF5b4420cff
+NEXT_PUBLIC_REFUND_COLLECTOR=0x934907bffd0901b6A21e398B9C53A4A38F02fa5d
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Run the local development server
+```bash
+pnpm dev
+# or
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Visit: [http://localhost:3000](http://localhost:3000)
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🧠 Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Make sure your Operator wallet has both **ETH** (for gas) and **USDC** (for refunds).  
+- You can view live ETH and USDC balances for Operator, TokenStore, and Merchant in the UI.  
+- The app will automatically refresh balances after each onchain action.
+
+---
+
+## 📚 Flows Supported
+
+| Flow | Description |
+|------|--------------|
+| Charge | Instant payment to Merchant |
+| Charge + Refund | Refund initiated by Operator |
+| Authorize + Capture | Two-step authorization flow |
+| Authorize + Reclaim | Authorization expires and funds reclaimed |
+
+---
+
+## 🧾 License
+MIT License
